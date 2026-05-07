@@ -34,19 +34,21 @@ Create a policy named `CortexSQSForwardingPolicy` with this JSON (Replace `<YOUR
 
 ```json
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "CortexSqsPermissions",
-            "Effect": "Allow",
-            "Action": [
-                "sqs:SendMessage",
-                "sqs:GetQueueAttributes",
-                "sqs:ListQueues"
-            ],
-            "Resource": "<YOUR_SQS_ARN>"
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowLogsToSQS",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:GetQueueAttributes",
+        "sqs:ListQueues",
+        "sqs:SendMessage"
+      ],
+      "Resource": [
+        "arn:aws:sqs:<region>:<account_id>:<queue_name>"
+      ]
+    }
+  ]
 }
 ```
 
@@ -66,7 +68,7 @@ Create a policy named `CortexSQSForwardingPolicy` with this JSON (Replace `<YOUR
       "Action": "sts:AssumeRoleWithWebIdentity",
       "Condition": {
         "StringEquals": {
-          "accounts.google.com:sub": "<YOUR_CORTEX_AUTHORIZED_PARTY_ID>"
+          "accounts.google.com:sub": "<Your_Authorized_Party_ID>"
         }
       }
     }
