@@ -1,6 +1,6 @@
 # Cortex Cloud to Amazon SQS Notification Forwarding Guide
 
-This guide outlines the step-by-step process for configuring **Cortex XSIAM/XDR** to forward notifications to an **Amazon SQS** queue using **OIDC (OpenID Connect)** federation.
+This guide outlines the step-by-step process for configuring **Cortex Cloud/XSIAM/XDR** to forward notifications to an **Amazon SQS** queue using **AWS IAM Role** & **OIDC (OpenID Connect)** federation.
 
 ---
 
