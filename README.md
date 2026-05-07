@@ -29,16 +29,7 @@ This guide outlines the process for configuring **Cortex XSIAM/XDR** to forward 
 
 ## Phase 3: Setup AWS IAM (OIDC Handshake)
 
-### 1. Create the Identity Provider
-1. Go to **IAM** > **Identity Providers**.
-2. Click **Add provider** > **OpenID Connect**.
-3. **Provider URL**: `https://accounts.google.com` (Click "Get thumbprint").
-4. **Audience**: Paste the **Authorized Party ID** (found in your Cortex console under *Settings > Integrations > External Apps > Amazon SQS*).
-5. Click **Add provider**.
-
-
-
-### 2. Create the IAM Policy
+### 1. Create the IAM Policy
 Create a policy named `CortexSQSForwardingPolicy` with this JSON (Replace `<YOUR_SQS_ARN>`):
 
 ```json
@@ -59,7 +50,7 @@ Create a policy named `CortexSQSForwardingPolicy` with this JSON (Replace `<YOUR
 }
 ```
 
-### 3. Create the IAM Role
+### 2. Create the IAM Role
 1. Go to **IAM** > **Roles** > **Create role**.
 2. Select **Custom trust policy** and use the following JSON:
 
@@ -70,7 +61,7 @@ Create a policy named `CortexSQSForwardingPolicy` with this JSON (Replace `<YOUR
     {
       "Effect": "Allow",
       "Principal": {
-        "Federated": "arn:aws:iam::<YOUR_AWS_ACCOUNT_ID>:oidc-provider/accounts.google.com"
+        "Federated": "accounts.google.com"
       },
       "Action": "sts:AssumeRoleWithWebIdentity",
       "Condition": {
