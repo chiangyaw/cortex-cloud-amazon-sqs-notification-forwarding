@@ -94,4 +94,3 @@ Create a policy named `CortexSQSForwardingPolicy` with this JSON (Replace `<YOUR
 2. Click **Add Forwarding Configuration**.
 3. Set your log filters and select your **Amazon SQS** instance as the destination.
 4. **Save**.
-```
