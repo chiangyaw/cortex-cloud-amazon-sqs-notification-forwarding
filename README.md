@@ -1,0 +1,1 @@
+# cortex-cloud-amazon-sqs-notification-forwarding
